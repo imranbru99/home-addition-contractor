@@ -1,53 +1,89 @@
-# Timberline Roomworks — Home Addition Contractor Website + ERP + AI
+# Timberline Roomworks
 
-Production-ready Laravel 13 + Filament 3 platform for **Timberline Roomworks**, a Denver–Boulder Front Range home addition contractor. Includes a public marketing site, full ERP admin, AI chatbot/generators, and a seeded knowledge base.
+Full-stack business platform for a home addition contractor company — public website, Filament admin ERP, knowledge base, and AI assistants in one Laravel app.
 
-## ✨ Features
-- 🏡 Public landing site with hero, services, about, dashboard preview, and contact
-- 🛠️ Service detail pages for room additions, second stories, ADUs, kitchens, sunrooms
-- 📚 Blog / knowledge base with seeded Front Range addition content
-- 💬 Floating WhatsApp button + public AI chatbot (FAQ demo mode or live API)
-- 🧾 Filament ERP: customers, addition projects, inventory, invoices, payments, appointments
-- 👥 Roles: Admin, Manager, Staff (Spatie Permission + role column)
-- 📊 Reports dashboard with stats widgets and charts
-- ⚙️ Company settings page + AI content / automation / troubleshooting assistants
-- 🌱 Realistic demo seeders for Colorado SME operations
+## Features
 
-## 🧰 Tech Stack
-- Laravel 13
-- Filament 3
-- Livewire + Alpine.js + Tailwind CSS
-- MySQL or SQLite (demo)
-- OpenAI / Gemini config keys (optional; graceful FAQ fallback)
+### Public website
+- Marketing home with hero, services, about, and contact
+- Dedicated service pages for the home addition contractor offer set
+- Blog / journal with seeded posts
+- Knowledge base (common issues, guides, admin notes, troubleshooting)
+- Contact form that saves leads to the database
+- Floating WhatsApp button
+- Public AI chatbot (FAQ-trained; live API when keys are set)
 
-## 🚀 Installation
+### Admin ERP (`/admin`)
+- Customers / clients
+- Jobs / projects / orders
+- Inventory & products
+- Invoices & payments
+- Appointments / scheduling
+- Roles: Admin, Manager, Staff (Spatie Permission)
+- Reports dashboard with stats and charts
+- Company settings
+- AI Studio: content drafts, automation ideas, troubleshooting help
+- Seeded demo data for a complete walkthrough
+
+### AI
+- Public chatbot widget
+- Admin content generator
+- Automation suggestions panel
+- Troubleshooting assistant
+- OpenAI or Gemini via HTTP — FAQ demo mode when keys are empty
+
+## Technology
+
+| Layer | Stack |
+|-------|--------|
+| Backend | Laravel 13, PHP 8.3+ |
+| Admin | Filament 3 |
+| UI | Livewire, Alpine.js, Tailwind CSS |
+| Auth / roles | Spatie Laravel Permission |
+| Database | MySQL or SQLite (local demo) |
+| AI | OpenAI / Gemini REST (`App\Services\AiService`) |
+| Tooling | Composer, Vite, Artisan |
+
+## Getting started
+
 ```bash
+git clone https://github.com/imranbru99/home-addition-contractor.git
+cd home-addition-contractor
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite   # if using SQLite
+# SQLite demo: create database/database.sqlite if needed
 php artisan migrate --seed
-npm install && npm run build
 php artisan serve
 ```
 
-Admin panel: `http://localhost:8000/admin`  
-Public site: `http://localhost:8000`
+| Surface | URL |
+|---------|-----|
+| Public site | http://localhost:8000 |
+| Admin | http://localhost:8000/admin |
 
 **Demo login:** `admin@example.com` / `password`
 
-## 🖼️ Screenshots / Visual Dashboard
+Optional in `.env`:
+
+```
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-1.5-flash
+```
+
+## Screenshots
+
 ![Timberline home addition exterior](https://images.unsplash.com/photo-1613490493576-7fbb2d1372b0?auto=format&fit=crop&w=1200&q=80)
 
 ![Residential framing for an addition](https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80)
 
 ![Modern addition architecture](https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80)
 
-## 🌐 Live Demo
-Placeholder — deploy to your preferred host (Forge, Vapor, shared PHP) and link here.
+## Live demo
 
-## 🔍 SEO-optimized repo description suggestion
-`Timberline Roomworks — Laravel 13 + Filament 3 home addition contractor website, ERP, AI chatbot, and knowledge base for Denver–Boulder SMEs.`
+Deploy to Forge, Vapor, or any PHP 8.3+ host, then replace this section with your public URL.
 
 ---
 
@@ -66,3 +102,4 @@ Delivery Mode: Async-ready, Slack, Discord, Jira, GitHub, and production-first a
 | 📧 Direct Email | me@imrandev.bd | Send Email ↗ |
 | 🐦 X (Twitter) | @imrandev_bd | Follow ↗ |
 | 📺 YouTube Tech | @ImranDevBD | Subscribe ↗ |
+
